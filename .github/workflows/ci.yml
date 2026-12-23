@@ -14,8 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        python: ["3.8", "3.10", "3.12"]
+        # 3.8 已停止维护，新版 ubuntu runner 的 setup-python 装不上，
+        # 老版本兼容性用一个 3.9 + ubuntu-22.04 的组合来兜底
+        python: ["3.10", "3.12", "3.13"]
         include:
+          - os: ubuntu-22.04
+            python: "3.9"
           - os: windows-latest
             python: "3.12"
           - os: macos-latest
