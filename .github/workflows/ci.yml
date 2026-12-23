@@ -38,6 +38,9 @@ jobs:
         run: python -m unittest discover -s tests -v
 
       - name: 启动自检（真实端口起一次）
+        # Windows runner 上是 Git Bash，后台进程 + kill 的写法不可靠，
+        # 那边只跑语法编译和单元测试就够了
+        if: runner.os != 'Windows'
         shell: bash
         run: |
           python -m xiaoyu_dsh --port 8123 &
