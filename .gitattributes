@@ -1,0 +1,8 @@
+# 统一换行，避免 Windows 上提交后 .sh / .yml 带 CRLF 在 Linux 上跑不了
+* text=auto eol=lf
+*.bat text eol=crlf
+*.sh text eol=lf
+*.py text eol=lf
+*.png binary
+*.jpg binary
+*.webp binary

@@ -1,0 +1,26 @@
+{
+  "id": "xiaoyu-dsh-plugin",
+  "name": "小鱼 DSH 插件",
+  "version": "1.1.0",
+  "type": "http-service",
+  "author": "xiaoyu",
+  "description": "给「小鱼陪你打游戏」桌宠用的固定入口：自动被发现、免填 API Key、按对话续聊。同时保持 OpenAI 兼容，DSH/DSHA/Ollama/其它客户端都能当普通模型用。",
+  "entry": "server.py",
+  "module": "xiaoyu_dsh",
+  "runtime": "python3",
+  "args": ["-m", "xiaoyu_dsh", "--port", "8000"],
+  "default_port": 8000,
+  "health": "/healthz",
+  "discovery": "/pet/info",
+  "endpoints": {
+    "info": "GET /pet/info",
+    "health": "GET /healthz",
+    "models": "GET /v1/models",
+    "conversations": "GET|POST /v1/conversations",
+    "chat": "POST /v1/chat/completions",
+    "simple_chat": "POST /pet/chat"
+  },
+  "config": "config.json",
+  "config_example": "config.example.json",
+  "license": "MIT"
+}
