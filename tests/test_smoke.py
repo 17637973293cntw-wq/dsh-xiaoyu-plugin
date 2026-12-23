@@ -73,14 +73,14 @@ class SmokeTest(unittest.TestCase):
             xy.CFG["auth_token"] = ""
         info = json.loads(body)
         self.assertEqual(code, 200)
-        self.assertEqual(info["id"], "xiaoyu-dsh-plugin")
+        self.assertEqual(info["id"], "dsh-xiaoyu-plugin")
         self.assertTrue(info["base"].endswith("/v1"))
         self.assertEqual(info["version"], xy.__version__)
 
     def test_status_page(self):
         code, body = self.get("/")
         self.assertEqual(code, 200)
-        self.assertIn("小鱼 DSH 插件", body)
+        self.assertIn("dsh-xiaoyu-plugin", body)
 
     def test_404(self):
         with self.assertRaises(urllib.error.HTTPError) as cm:

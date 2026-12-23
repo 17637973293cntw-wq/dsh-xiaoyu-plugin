@@ -1,7 +1,7 @@
 {
-  "id": "xiaoyu-dsh-plugin",
-  "name": "小鱼 DSH 插件",
-  "version": "1.1.1",
+  "id": "dsh-xiaoyu-plugin",
+  "name": "dsh-xiaoyu-plugin",
+  "version": "1.1.2",
   "type": "http-service",
   "author": "xiaoyu",
   "description": "给「小鱼陪你打游戏」桌宠用的固定入口：自动被发现、免填 API Key、按对话续聊。同时保持 OpenAI 兼容，DSH/DSHA/Ollama/其它客户端都能当普通模型用。",

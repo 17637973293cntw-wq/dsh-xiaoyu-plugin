@@ -3,8 +3,8 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "xiaoyu-dsh"
-version = "1.1.1"
+name = "dsh-xiaoyu-plugin"
+version = "1.1.2"
 description = "「小鱼陪你打游戏」桌宠的 DSH 插件：零依赖、可自动发现、OpenAI 兼容"
 readme = "README.md"
 requires-python = ">=3.8"
@@ -19,10 +19,10 @@ classifiers = [
 dependencies = []
 
 [project.scripts]
-xiaoyu-dsh = "xiaoyu_dsh.server:main"
+dsh-xiaoyu-plugin = "xiaoyu_dsh.server:main"
 
 [project.urls]
-Homepage = "https://github.com/xiaoyu/xiaoyu-dsh"
+Homepage = "https://github.com/17637973293cntw-wq/dsh-xiaoyu-plugin"
 
 [tool.setuptools]
 packages = ["xiaoyu_dsh"]

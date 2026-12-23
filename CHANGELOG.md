@@ -1,5 +1,13 @@
 # 更新记录
 
+## 1.1.2 — 2026-12-23
+
+**改名 dsh-xiaoyu-plugin。**
+
+- 插件 ID、显示名、状态页标题、命令行 prog、Python 包名、npm/pip 入口全部统一为 dsh-xiaoyu-plugin。
+- 桌宠 App 判定插件靠的是 /pet/info 返回的 ok / name 字段，不校验 ID，所以旧版 App 照样能认出来，不需要跟着升级。
+- 模块名 xiaoyu_dsh 与数据目录 ~/.xiaoyu-dsh 故意保留原样：前者一改所有 import 都要连坐，后者一改用户已有的对话记录会丢。
+
 ## 1.1.1 — 2026-12-23
 
 **修一个会让 Windows 用户白改配置的 bug。**

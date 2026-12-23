@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-小鱼 DSH 插件 —— 只用 Python 标准库、零第三方依赖的小服务。
+dsh-xiaoyu-plugin —— 只用 Python 标准库、零第三方依赖的小服务。
 
 它做一件事：把「小鱼陪你打游戏」桌宠和你本机的 DSH / DSHA / DeepSeek / Ollama
 接起来，并在固定端口上给桌宠一个**能被自动发现**的入口，省掉「填地址、填 Key、
@@ -37,7 +37,7 @@ import urllib.request
 import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-__version__ = "1.1.1"
+__version__ = "1.1.2"
 
 DATA_DIR = os.path.join(os.path.expanduser("~"), ".xiaoyu-dsh")
 STORE_PATH = os.path.join(DATA_DIR, "conversations.json")
@@ -203,7 +203,7 @@ def pick_conv_id(headers, payload) -> str:
 
 # ---------------------------------------------------------------- HTTP
 STATUS_PAGE = """<!doctype html><meta charset="utf-8">
-<title>小鱼 DSH 插件</title>
+<title>dsh-xiaoyu-plugin</title>
 <style>
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 0%,#1d3f86,#12224a 45%,#0a1230);color:#eaf1ff;font:15px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
 .card{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:26px 28px;max-width:520px;backdrop-filter:none}
@@ -212,7 +212,7 @@ code{background:rgba(255,255,255,.14);padding:1px 6px;border-radius:6px;font-siz
 .ok{color:#7de2a6;font-weight:700}
 </style>
 <div class=card>
-<h1>小鱼 DSH 插件 <span class=ok>running</span></h1>
+<h1>dsh-xiaoyu-plugin <span class=ok>running</span></h1>
 <p>版本 {{version}} · 端口 {{port}} · 上游 <code>{{upstream}}</code></p>
 <p>自检接口：<code>/pet/info</code>　对话：<code>POST /v1/chat/completions</code></p>
 <p>桌宠里点「自动找本机 DSH」就会连上这里，不用填地址和 Key。</p>
@@ -301,8 +301,8 @@ class Handler(BaseHTTPRequestHandler):
             # 桌宠靠这条自动发现，必须不需要 token
             return self._send(200, {
                 "ok": True,
-                "name": "小鱼 DSH 插件",
-                "id": "xiaoyu-dsh-plugin",
+                "name": "dsh-xiaoyu-plugin",
+                "id": "dsh-xiaoyu-plugin",
                 "version": __version__,
                 "base": "http://%s:%d/v1" % (CFG["host"], CFG["port"]),
                 "model": CFG["model"],
@@ -318,7 +318,7 @@ class Handler(BaseHTTPRequestHandler):
             if isinstance(up, dict) and isinstance(up.get("data"), list) and up["data"]:
                 return self._send(200, up)
             return self._send(200, {"object": "list", "data": [
-                {"id": CFG["model"], "object": "model", "owned_by": "xiaoyu-plugin"}]})
+                {"id": CFG["model"], "object": "model", "owned_by": "dsh-xiaoyu-plugin"}]})
 
         if path in ("/v1/conversations", "/conversations"):
             st = load_store()
@@ -419,7 +419,7 @@ def build_server(host: str, port: int) -> ThreadingHTTPServer:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(prog="xiaoyu-dsh", description="小鱼 DSH 插件：给桌宠一个能被自动发现的固定入口")
+    ap = argparse.ArgumentParser(prog="dsh-xiaoyu-plugin", description="dsh-xiaoyu-plugin：给桌宠一个能被自动发现的固定入口")
     ap.add_argument("--port", type=int, default=int(os.environ.get("XIAOYU_PORT") or CFG["port"]))
     ap.add_argument("--host", default=CFG.get("host") or "127.0.0.1")
     ap.add_argument("--print-config", action="store_true", help="打印当前生效配置后退出")
@@ -444,7 +444,7 @@ def main(argv=None) -> int:
         print("端口 %d 起不来：%s（换一个：--port 8123）" % (a.port, e), file=sys.stderr)
         return 2
 
-    print("小鱼 DSH 插件 %s 已启动：http://%s:%d" % (__version__, a.host, a.port))
+    print("dsh-xiaoyu-plugin %s 已启动：http://%s:%d" % (__version__, a.host, a.port))
     print("  自检：  http://%s:%d/pet/info" % (a.host, a.port))
     print("  上游：  %s" % (CFG.get("upstream_base") or "（未配置，只会兜底应答）"))
     print("  配置：  %s" % (CFG_PATH or "默认值"))

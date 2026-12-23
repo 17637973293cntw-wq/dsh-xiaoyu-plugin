@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# 小鱼 DSH 插件 · 安装并启动（macOS / Linux）
+# dsh-xiaoyu-plugin · 安装并启动（macOS / Linux）
 set -eu
 HERE=$(cd "$(dirname "$0")" && pwd)
 CFG_DIR="${HOME}/.config/xiaoyu-dsh"
@@ -44,11 +44,11 @@ PL
       echo "已装 launchd 服务：$PLIST"
       ;;
     *)
-      UNIT_DIR="${HOME}/.config/systemd/user"; UNIT="$UNIT_DIR/xiaoyu-dsh.service"
+      UNIT_DIR="${HOME}/.config/systemd/user"; UNIT="$UNIT_DIR/dsh-xiaoyu-plugin.service"
       mkdir -p "$UNIT_DIR"
       cat > "$UNIT" <<UNIT_TXT
 [Unit]
-Description=小鱼 DSH 插件
+Description=dsh-xiaoyu-plugin
 
 [Service]
 WorkingDirectory=$HERE
@@ -59,7 +59,7 @@ Restart=on-failure
 WantedBy=default.target
 UNIT_TXT
       systemctl --user daemon-reload
-      systemctl --user enable --now xiaoyu-dsh.service
+      systemctl --user enable --now dsh-xiaoyu-plugin.service
       echo "已装 systemd 用户服务：$UNIT"
       ;;
   esac

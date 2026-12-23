@@ -1,7 +1,7 @@
-# 小鱼 DSH 插件
+# dsh-xiaoyu-plugin
 
-[![CI](https://github.com/17637973293cntw-wq/xiaoyu-dsh-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/17637973293cntw-wq/xiaoyu-dsh-plugin/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/17637973293cntw-wq/xiaoyu-dsh-plugin?label=release)](https://github.com/17637973293cntw-wq/xiaoyu-dsh-plugin/releases/latest)
+[![CI](https://github.com/17637973293cntw-wq/dsh-xiaoyu-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/17637973293cntw-wq/dsh-xiaoyu-plugin/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/17637973293cntw-wq/dsh-xiaoyu-plugin?label=release)](https://github.com/17637973293cntw-wq/dsh-xiaoyu-plugin/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.8%2B-blue)](pyproject.toml)
 
@@ -31,8 +31,8 @@
 ## 快速开始
 
 ```bash
-git clone <你的仓库地址> xiaoyu-dsh
-cd xiaoyu-dsh
+git clone <你的仓库地址> dsh-xiaoyu-plugin
+cd dsh-xiaoyu-plugin
 
 cp config.example.json config.json     # 按需改一行 upstream_base
 python3 -m xiaoyu_dsh                  # 或 python3 server.py / ./install.sh
@@ -41,7 +41,7 @@ python3 -m xiaoyu_dsh                  # 或 python3 server.py / ./install.sh
 看到这行就通了：
 
 ```
-小鱼 DSH 插件 1.1.0 已启动：http://127.0.0.1:8000
+dsh-xiaoyu-plugin 1.1.0 已启动：http://127.0.0.1:8000
 ```
 
 浏览器打开 `http://127.0.0.1:8000` 有状态页；`curl http://127.0.0.1:8000/pet/info` 能返回 JSON 就说明桌宠能找到它。

@@ -47,7 +47,7 @@ if not exist "%CFG%" (
 
 echo 解释器：%PYEXE%
 echo 配置：  %CFG%
-echo 启动小鱼 DSH 插件（关掉这个黑框就停）...
+echo 启动dsh-xiaoyu-plugin（关掉这个黑框就停）...
 echo.
 %PYEXE% -m xiaoyu_dsh %*
 pause
