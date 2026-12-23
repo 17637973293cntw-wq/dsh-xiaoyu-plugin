@@ -1,5 +1,10 @@
 # 小鱼 DSH 插件
 
+[![CI](https://github.com/17637973293cntw-wq/xiaoyu-dsh-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/17637973293cntw-wq/xiaoyu-dsh-plugin/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/17637973293cntw-wq/xiaoyu-dsh-plugin?label=release)](https://github.com/17637973293cntw-wq/xiaoyu-dsh-plugin/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.8%2B-blue)](pyproject.toml)
+
 > 给「小鱼陪你打游戏」桌宠用的**固定入口**：装上就能被自动发现，不用填地址、不用填 API Key、不用猜端口。
 > 纯 Python 标准库实现，**零第三方依赖**，装好 Python 就能跑。
 
