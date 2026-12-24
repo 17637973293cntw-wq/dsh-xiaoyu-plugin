@@ -19,14 +19,11 @@ jobs:
       - name: 测试（Node 版）
         run: node tests/smoke.mjs
 
-      - name: 打 zip（不含 .git / 缓存 / 私有配置）
+      - name: 打 zip（git archive，只打已跟踪文件）
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
-          OUT="dsh-xiaoyu-plugin-${VERSION}.zip"
-          zip -r "$OUT" . \
-            -x ".git/*" "*/.git/*" "**/__pycache__/*" "*.pyc" \
-               "node_modules/*" "config.json" "conversations.json" \
-               "dist/*" "*.zip" ".venv/*"
+          OUT="dsh-xiaoyu-plugin-v${VERSION}.zip"
+          git archive --format=zip -o "$OUT" HEAD
           unzip -l "$OUT"
           echo "OUT=$OUT" >> "$GITHUB_ENV"
 
