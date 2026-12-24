@@ -15,11 +15,12 @@ v1.x 是纯 Python 服务，仓库里**没有 `package.json`**，DSH 装插件�
 - 逻辑拆成 `lib/config.js`、`lib/store.js`、`lib/server.js`，用 `node:http` 重写，**不再需要 Python**。
 - 因为纯 JS 且没有 `prepare` 脚本，`dsh plugin add github:...` 不会触发 pnpm 的 `allowBuilds` 授权。
 - **`host` 默认从 `127.0.0.1` 改成 `0.0.0.0`**：原来只绑本机回环，同一 Wi-Fi 下的手机根本连不上。
+- **`/pet/info` 的 `base` 按请求的 Host 回填**：原来固定拼 `127.0.0.1`，手机拿到这个地址会去连它自己，改成谁访问就回谁的地址（手机访问就是 `192.168.x.x:8000`）。
 - 端口被占时自动往后试（8000 → 8001 → …），不再直接失败。
 - 流式对话修掉重复 `data: [DONE]`：上游自己发的 `[DONE]` 会被透传一次，本地又补一次，客户端会以为流异常结束。
 - 上游 SSE 逐行解析，客户端提前断开不再抛未捕获异常。
 - 版本号统一从 `package.json` 读，不再两处各写一遍。
-- 新增 `tests/smoke.mjs`：真起服务 + 假上游，把 `/pet/info`、`/v1/models`、会话读写、非流式、流式、404 全打一遍（11 项）。
+- 新增 `tests/smoke.mjs`：真起服务 + 假上游，把 `/pet/info`、`/v1/models`、会话读写、非流式、流式、404 全打一遍（13 项）。
 - CI 换成 Node 18/20/22（Linux）+ 20（Windows/macOS），另留一个 job 跑 `python/` 那份。
 - Python 版整体挪进 `python/`（`python -m xiaoyu_dsh` 仍可用），配置搜索路径、`~/.xiaoyu-dsh/conversations.json` 数据结构完全不变，换版本不丢对话。
 
