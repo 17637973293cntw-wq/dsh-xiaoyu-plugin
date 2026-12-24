@@ -7,8 +7,8 @@
 set -eu
 cd "$(cd "$(dirname "$0")" && pwd)"
 
-REPO="${1:-dsh-xiaoyu-plugin}"
-MSG="${2:-chore: 更新dsh-xiaoyu-plugin}"
+REPO="${1:-xiaoyu-dsh}"
+MSG="${2:-chore: 更新小鱼 DSH 插件}"
 GH_USER="${GH_USER:-}"
 
 if [ ! -d .git ]; then

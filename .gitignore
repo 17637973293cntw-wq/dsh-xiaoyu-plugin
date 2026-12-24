@@ -11,3 +11,8 @@ config.json
 conversations.json
 *.log
 .DS_Store
+
+# Node
+node_modules/
+package-lock.json
+pnpm-lock.yaml
