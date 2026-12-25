@@ -29,13 +29,13 @@ dsh: cannot resolve profile bundle "dsh-xiaoyu-plugin" ...
 豆包 / DSH 的「插件 → 添加插件 → Git 仓库」，填：
 
 ```
-https://github.com/17637973293cntw-wq/dsh-xiaoyu-plugin
+https://github.com/xiaoyudedouge/dsh-xiaoyu-plugin
 ```
 
 ### 命令行装
 
 ```bash
-dsh plugin --profile web add github:17637973293cntw-wq/dsh-xiaoyu-plugin
+dsh plugin --profile web add github:xiaoyudedouge/dsh-xiaoyu-plugin
 ```
 
 装完确认一下：
@@ -54,7 +54,7 @@ dsh --profile web --dump-config | grep xiaoyu   # 能看到 `# == dsh-xiaoyu-plu
 有 Node 18+ 就行：
 
 ```bash
-git clone https://github.com/17637973293cntw-wq/dsh-xiaoyu-plugin
+git clone https://github.com/xiaoyudedouge/dsh-xiaoyu-plugin
 cd dsh-xiaoyu-plugin
 node index.js
 # [xiaoyu] v2.0.0 在 http://0.0.0.0:8000 上跑着（本机所有网卡）
@@ -62,20 +62,59 @@ node index.js
 
 然后用手机 App「大脑」页点「识别电脑 DSH」，或者在浏览器打开 `http://电脑IP:8000` 看状态页。
 
+## 版本对照：插件 ↔ 客户端
+
+同一个发布批次里，插件和桌宠客户端要配对升级。插件配哪个客户端，只认 `package.json` 里的
+`xiaoyu.clientVersion`，`/pet/info` 和 `/health` 都会把这个号原样回出来（字段名 `client_version`），
+客户端"关于"页拿自己的版本一比就知道有没有落后。
+
+| 插件版本 | 配套客户端版本 | 说明 |
+|---|---|---|
+| 2.2.6 | 2.4.7 | 客户端 Agent 逐次确认 + 急停按钮（Ctrl+Shift+Esc）；插件只跟版本 |
+| 2.2.5 | 2.4.6 | 跨端会话互通：新增 `GET /v1/conversations/{id}` 单条查询；客户端多路径拉列表、填 ID 自动识别、自动找 DSH 追加同网段扫描 |
+| 2.2.4 | 2.4.5 | 客户端内置离线语音（Windows）、语音素材播放；插件只跟版本 |
+| 2.2.3 | 2.4.4 | 客户端换 dsh-pet 原版图标；接口零改动，只跟版本 |
+| 2.2.2 | 2.4.3 | 首发 `client_version` 字段；接口自报配套客户端号 |
+| 2.2.1 | 2.4.x | 新增 `/health` 诊断；无破坏性变更 |
+| 2.2.0 | 2.4.x | 会话列表改对接 DSH 本体；无破坏性变更 |
+| 2.1.0 及更早 | 未登记 | 当时 `package.json` 还没记客户端版本，只能按发版日期对 |
+
+自己核对版本，两条命令就够：
+
+```bash
+curl -s http://127.0.0.1:8000/pet/info | grep -o '"version":"[^"]*"\|"client_version":"[^"]*"'
+```
+
 ## 接口
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
 | GET | `/` | 浏览器能看的运行状态页 |
 | GET | `/healthz`、`/pet/ping` | 活没活着 |
-| GET | `/pet/info` | **桌宠自动发现用**，返回 `ok` / `name` / `version` / `base` / `model`，不需要鉴权 |
+| GET | `/pet/info` | **桌宠自动发现用**，返回 `ok` / `name` / `version` / `client_version` / `base` / `model`，不需要鉴权 |
+| GET | `/health` | 连不上时先打这个：版本、`client_version`、运行时长、监听地址、PID、内存、配置文件来源、DSH 对接状态、隧道地址 |
 | GET | `/v1/models` | 有上游就代理上游，没有就报本地默认模型 |
-| GET | `/v1/conversations` | 对话列表 |
+| GET | `/v1/conversations` | 对话列表（优先问 DSH 本体要，其次插件自建；每条带 `source`） |
+| GET | `/v1/conversations/{id}` | 单条查询，返回 `title` / `created` / `count` / `source`；手填 session 或 conversation id 时用它认出是哪条对话，查不到回 404 |
+| GET | `/v1/dsh-sessions` | 诊断：有没有进 DSH、认出的会话服务名、拿到几条 |
 | POST | `/v1/conversations` | 新建对话 `{"title":"..."}` |
 | POST | `/v1/chat/completions` | OpenAI 兼容；带 `X-Conversation-Id` 续聊；支持 `stream` |
 | POST | `/pet/chat` | 更简单的入口 `{"text":"...","conversation_id":"..."}` |
 
 对话存在 `~/.xiaoyu-dsh/conversations.json`（80 个会话 × 40 条），和 Python 版是同一份文件，换版本不会丢。
+
+### 对话列表从哪来（v2.2.0）
+
+插件跑在 DSH 里时，`apply(ctx)` 拿到的 `ctx` 上挂着 DSH 的全部服务，`lib/dsh-bridge.js` 会从里面认出会话服务，
+直接调它的只读方法要列表——这是正路，不读本地文件、不猜格式。
+
+装好后打开 `http://127.0.0.1:8000/v1/dsh-sessions` 看三件事：
+
+| 返回 | 含义 |
+|---|---|
+| `in_dsh: true` + `service: "xxx"` | 对接成功，`count` 就是 DSH 里的对话数 |
+| `in_dsh: true`，`service` 为空 | 进了 DSH 但没认出服务名，`candidates` 会列出它看到的相关服务 |
+| `in_dsh: false` | 插件是 `node index.js` 单独跑的，没有 ctx，读不到 DSH 会话 |
 
 ## 配置
 
