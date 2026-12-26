@@ -1,5 +1,7 @@
 # dsh-xiaoyu-plugin
 
+**简体中文** | [繁體中文](README.zh-TW.md) | [English](README.en.md) | [日本語](README.ja.md)
+
 把「小鱼陪你打游戏」这只桌宠，接上你自己的 DSH / DeepSeek / Ollama。
 
 它是一个 **DSH 组合包（bundle）**：装进 DSH 之后，会在固定端口上开一个 OpenAI 兼容服务，
@@ -70,6 +72,7 @@ node index.js
 
 | 插件版本 | 配套客户端版本 | 说明 |
 |---|---|---|
+| 2.3.1 | 2.6.0 | 客户端界面加繁體中文 / 日本語、新增「本鱼原声」音色；插件接口零改动，只跟版本与文档 |
 | 2.3.0 | 2.5.0 | 换上项目自有原声素材；插件接口零改动，跨小版本跟号 |
 | 2.2.10 | 2.4.11 | 撤掉未获授权的真人录音素材；插件只跟版本 |
 | 2.2.9 | 2.4.10 | 探活请求不再建会话（X-No-Store）；对话列表隐藏空会话、同名去重 |
@@ -169,6 +172,10 @@ node tests/smoke.mjs   # 冒烟测试：真起服务 + 假上游，把接口全�
 ```
 
 CI 会跑 Node 18/20/22（Linux）和 20（Windows/macOS），外加 `python/` 那份的测试。
+
+## 语言 / Languages
+
+README 提供四种语言：简体中文（本页）、[繁體中文](README.zh-TW.md)、[English](README.en.md)、[日本語](README.ja.md)。
 
 ## License
 
