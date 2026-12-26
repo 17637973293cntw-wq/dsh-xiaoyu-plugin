@@ -1,7 +1,8 @@
 name: Auto Release
 
-# 推到 main 时，只要 package.json 的版本还没打过 tag，就自动发一个 Release：
-# 建 vX.Y.Z 标签 + 上传插件 zip + 打上「配套客户端」标题。版本没变就什么都不做。
+# 推到 main 时：
+# - package.json 的版本还没打过 tag → 建 vX.Y.Z + 发 Release + 上传插件 zip
+# - tag 已经存在（比如只改了文档）→ 重新打包并 --clobber 覆盖附件，保证 zip 永远和 main 一致
 on:
   push:
     branches: [main]
@@ -30,22 +31,10 @@ jobs:
           echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
           echo "版本 $VERSION，配套客户端 $CLIENT"
 
-      - name: 这个 tag 是不是已经发过了
-        id: check
-        run: |
-          if git rev-parse "refs/tags/${{ steps.v.outputs.tag }}" >/dev/null 2>&1; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-            echo "已经有 ${{ steps.v.outputs.tag }}，跳过"
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: 冒烟测试
-        if: steps.check.outputs.exists == 'false'
         run: node tests/smoke.mjs
 
       - name: 打插件 zip
-        if: steps.check.outputs.exists == 'false'
         run: |
           OUT="dsh-xiaoyu-plugin-${{ steps.v.outputs.version }}.zip"
           zip -r "$OUT" . \
@@ -55,13 +44,18 @@ jobs:
           unzip -l "$OUT" | tail -3
           echo "OUT=$OUT" >> "$GITHUB_ENV"
 
-      - name: 建 tag 并发 Release
-        if: steps.check.outputs.exists == 'false'
+      - name: 发 Release / 刷新附件
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "${{ steps.v.outputs.tag }}" "$OUT" \
-            --target main \
-            --title "v${{ steps.v.outputs.version }} — 配套客户端 ${{ steps.v.outputs.client }}" \
-            --generate-notes
-          echo "已发布：${{ steps.v.outputs.tag }}"
+          TAG="${{ steps.v.outputs.tag }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "$TAG 已存在，覆盖附件"
+            gh release upload "$TAG" "$OUT" --clobber
+          else
+            gh release create "$TAG" "$OUT" \
+              --target main \
+              --title "v${{ steps.v.outputs.version }} — 配套客户端 ${{ steps.v.outputs.client }}" \
+              --generate-notes
+            echo "已发布：$TAG"
+          fi
