@@ -60,14 +60,16 @@ Plugin and app ship as a matched pair. The plugin declares the matching app vers
 
 | Plugin | Client | Notes |
 |---|---|---|
-| 2.3.5 | 2.7.3 | See the CHANGELOG entry for 2.3.5 |
-| 2.3.4 | 2.7.2 | See the CHANGELOG entry for 2.3.4 |
+| 2.3.6 | 2.7.4 | See the CHANGELOG entry for 2.3.6 |
+| 2.3.5 | 2.7.3 | Every UI string, dynamic status line, native tray menu / Android toast, TTS voice and model reply now follows the chosen language (zh / zh-Hant-HK / zh-Hant-TW / ja / en); no plugin API change |
+| 2.3.4 | 2.7.2 | Client collapses leftover probe sessions (a dozen `ping` rows become one), endpoint pop-over gains a "Collapse ×" header and a height cap; built-in browser and Agent search default to Baidu; plugin API unchanged |
 | 2.3.3 | 2.7.1 | Client keeps only one character set (dsh-pet art + animations); the old art and blink frames are gone from the package; plugin API unchanged |
 | 2.3.2 | 2.7.0 | Client splits Traditional Chinese into HK/TW (five languages), drag feel matches dsh-pet, bottom-right drag grip for resizing; plugin API unchanged |
 | 2.3.1 | 2.6.0 | Client gains Traditional Chinese + Japanese UI and the "Xiaoyu voice" option; plugin API unchanged, version/doc bump only |
 | 2.3.0 | 2.5.0 | Client switches to first-party voice asset; plugin API unchanged |
 | 2.2.9 | 2.4.10 | Probes no longer create sessions (`X-No-Store`); empty and duplicate conversations hidden |
 | 2.2.8 | 2.4.9 | `/pet/info` reports upstream state; LAN base, conversation detection and endpoint refresh fixed |
+| ≤ 2.2.7 | ≤ 2.4.8 | See the Chinese README for the full table |
 
 Check it yourself:
 
