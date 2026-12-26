@@ -1,6 +1,6 @@
 # dsh-xiaoyu-plugin
 
-[简体中文](README.md) | [繁體中文](README.zh-TW.md) | **English** | [日本語](README.ja.md)
+[简体中文](README.md) | [繁體中文（HK）](README.zh-HK.md) | [繁體中文（TW）](README.zh-TW.md) | **English** | [日本語](README.ja.md)
 
 Connects the **Xiaoyu desktop buddy** to your own DSH / DeepSeek / Ollama.
 
@@ -60,6 +60,7 @@ Plugin and app ship as a matched pair. The plugin declares the matching app vers
 
 | Plugin | Client | Notes |
 |---|---|---|
+| 2.3.2 | 2.7.0 | Client splits Traditional Chinese into HK/TW (five languages), drag feel matches dsh-pet, bottom-right drag grip for resizing; plugin API unchanged |
 | 2.3.1 | 2.6.0 | Client gains Traditional Chinese + Japanese UI and the "Xiaoyu voice" option; plugin API unchanged, version/doc bump only |
 | 2.3.0 | 2.5.0 | Client switches to first-party voice asset; plugin API unchanged |
 | 2.2.9 | 2.4.10 | Probes no longer create sessions (`X-No-Store`); empty and duplicate conversations hidden |
