@@ -60,6 +60,7 @@ Plugin and app ship as a matched pair. The plugin declares the matching app vers
 
 | Plugin | Client | Notes |
 |---|---|---|
+| 2.3.4 | 2.7.2 | See the CHANGELOG entry for 2.3.4 |
 | 2.3.3 | 2.7.1 | Client keeps only one character set (dsh-pet art + animations); the old art and blink frames are gone from the package; plugin API unchanged |
 | 2.3.2 | 2.7.0 | Client splits Traditional Chinese into HK/TW (five languages), drag feel matches dsh-pet, bottom-right drag grip for resizing; plugin API unchanged |
 | 2.3.1 | 2.6.0 | Client gains Traditional Chinese + Japanese UI and the "Xiaoyu voice" option; plugin API unchanged, version/doc bump only |
